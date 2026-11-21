@@ -327,10 +327,10 @@ def main():
 		
 		"P1163", #media type
 		
-		#"P2048", #height
-		#"P2049", #width
-		#"P3575", #size
-		#"P4092", #sha1
+		"P2048", #height
+		"P2049", #width
+		"P3575", #size
+		"P4092", #sha1
 		
 		"P6789", #iso
 		"P6757", #exposure time
@@ -362,7 +362,8 @@ def main():
 		randomstring5 = ' '.join(random.choice(string.ascii_letters + ''.join([str(x) for x in range(10)])) for xx in range(5)) #several letters and numbers
 		#queryprefix = '-haswbstatement:P1163 -scan -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -stl jpg '
 		#queryprefix = '%shaswbstatement:%s -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg ' % (random.choice(["-", ""]), random.choice(["P1163", "P12120", "P4082", "P7482", "P4082"]))
-		queryprefix = '-haswbstatement:P1163 -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg '
+		#queryprefix = '-haswbstatement:P1163 -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg '
+		queryprefix = '-haswbstatement:P4092 -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg '
 		query1 = '%s "%s"' % (queryprefix, randomdate1)
 		query2 = '%s "%s"' % (queryprefix, randomdate2)
 		query3 = '%s "%s"' % (queryprefix, randomtime1)
