@@ -360,10 +360,16 @@ def main():
 		randomstring3 = ''.join(random.choice(string.ascii_letters) for xx in range(3)) #three letters
 		randomstring4 = ' '.join(random.choice(string.ascii_letters + ''.join([str(x) for x in range(10)])) for xx in range(4)) #several letters and numbers
 		randomstring5 = ' '.join(random.choice(string.ascii_letters + ''.join([str(x) for x in range(10)])) for xx in range(5)) #several letters and numbers
+		
+		#P1163 media type
+		#P1259 coord
+		#P4092 checksum
+		
 		#queryprefix = '-haswbstatement:P1163 -scan -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -stl jpg '
 		#queryprefix = '%shaswbstatement:%s -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg ' % (random.choice(["-", ""]), random.choice(["P1163", "P12120", "P4082", "P7482", "P4082"]))
 		#queryprefix = '-haswbstatement:P1163 -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg '
-		queryprefix = '-haswbstatement:P4092 -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg '
+		#queryprefix = '-haswbstatement:P4092 -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg '
+		queryprefix = '-haswbstatement:P4092 haswbstatement:P1259 -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg '
 		query1 = '%s "%s"' % (queryprefix, randomdate1)
 		query2 = '%s "%s"' % (queryprefix, randomdate2)
 		query3 = '%s "%s"' % (queryprefix, randomtime1)
@@ -377,8 +383,9 @@ def main():
 		query21 = '%s %d' % (queryprefix, random.randint(1000, 9999))
 		query22 = '%s %d' % (queryprefix, random.randint(10000, 99999))
 		query23 = '%s %d' % (queryprefix, random.randint(100000, 999999))
-		#query = random.choice([query1, query2, query3, query4, query10, query11, query12, query13, query14, query20, query21, query22, query23])
-		query = random.choice([query1, query2, query12, query21])
+		
+		query = random.choice([query1, query2, query3, query4, query10, query11, query12, query13, query14, query20, query21, query22, query23])
+		#query = random.choice([query1, query2, query12, query21])
 		
 		#trying to boost speed, added jan 10 2026
 		#query = '-haswbstatement:P1163 %d %d -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg ' % (random.randint(1, 10), random.randint(1, 10))
@@ -389,16 +396,16 @@ def main():
 		#trying to boost speed again, added oct 24 2026
 		#query = '-haswbstatement:P1163 %s %s -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg ' % (random.randint(0, 10), ''.join(random.choice(string.ascii_letters) for xx in range(1)))
 		
-		gen = pagegenerators.SearchPageGenerator(site=sitecommons, query=query, namespaces=[6], total=1000)
+		gen = pagegenerators.SearchPageGenerator(site=sitecommons, query=query, namespaces=[6], total=5000)
 		c = 0
 		skipped = 0
 		for page in gen:
 			time.sleep(0.1)
 			print("Result", c, "from query", query)
 			c += 1
-			if c >= 1000:
+			if c >= 5000:
 				break #break cada x files para saltar a otra zona de commons aleatoriamente
-			if skipped >= 200: #too many useless results
+			if skipped >= 500: #too many useless results
 				break
 			print('==', page.title(), '==')
 			if page.namespace() != 6:
