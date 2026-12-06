@@ -31,7 +31,7 @@ imageinfocache = {}
 imagehtmlcache = {}
 
 filenamedone = []
-filenamedonelog = "sdc.done"
+filenamedonelog = "sdc.done.2"
 
 def loadfilenamedone():
 	global filenamedone
