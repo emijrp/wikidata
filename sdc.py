@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-# Copyright (C) 2024 emijrp <emijrp@gmail.com>
+# Copyright (C) 2024-2026 emijrp <emijrp@gmail.com>
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation, either version 3 of the License, or
@@ -31,7 +31,7 @@ imageinfocache = {}
 imagehtmlcache = {}
 
 filenamedone = []
-filenamedonelog = "sdc.done.2"
+filenamedonelog = "sdc.done"
 
 def loadfilenamedone():
 	global filenamedone
@@ -80,13 +80,13 @@ def getHTML(pagelink):
 	if pagelink:
 		if not pagelink in imagehtmlcache:
 			try:
-				req = urllib.request.Request(pagelink, headers={ 'User-Agent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:55.0) Gecko/20100101 Firefox/55.0' })
+				req = urllib.request.Request(pagelink, headers={ 'User-Agent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0' })
 				pagehtml = urllib.request.urlopen(req).read().strip().decode('utf-8')
 			except:
 				for i in range(10):
 					time.sleep(60)
 					try:
-						req = urllib.request.Request(pagelink, headers={ 'User-Agent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:55.0) Gecko/20100101 Firefox/55.0' })
+						req = urllib.request.Request(pagelink, headers={ 'User-Agent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0' })
 						pagehtml = urllib.request.urlopen(req).read().strip().decode('utf-8')
 						break
 					except:
@@ -332,12 +332,12 @@ def main():
 		"P3575", #size
 		"P4092", #sha1
 		
-		"P6789", #iso
-		"P6757", #exposure time
-		"P6790", #f number
-		"P2151", #focal length
+		#"P6789", #iso
+		#"P6757", #exposure time
+		#"P6790", #f number
+		#"P2151", #focal length
 		
-		"P4082", #captured with
+		#"P4082", #captured with
 	]
 	#category = pywikibot.Category(sitecommons, 'Images by User:Emijrp')
 	#category = pywikibot.Category(sitecommons, 'Images by User:Emijrp taken in %d' % (random.randint(2005, 2024)))
@@ -384,8 +384,8 @@ def main():
 		query22 = '%s %d' % (queryprefix, random.randint(10000, 99999))
 		query23 = '%s %d' % (queryprefix, random.randint(100000, 999999))
 		
-		query = random.choice([query1, query2, query3, query4, query10, query11, query12, query13, query14, query20, query21, query22, query23])
-		#query = random.choice([query1, query2, query12, query21])
+		#query = random.choice([query1, query2, query3, query4, query10, query11, query12, query13, query14, query20, query21, query22, query23])
+		query = random.choice([query10, query11, query20])
 		
 		#trying to boost speed, added jan 10 2026
 		#query = '-haswbstatement:P1163 %d %d -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg ' % (random.randint(1, 10), random.randint(1, 10))
@@ -396,16 +396,16 @@ def main():
 		#trying to boost speed again, added oct 24 2026
 		#query = '-haswbstatement:P1163 %s %s -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg ' % (random.randint(0, 10), ''.join(random.choice(string.ascii_letters) for xx in range(1)))
 		
-		gen = pagegenerators.SearchPageGenerator(site=sitecommons, query=query, namespaces=[6], total=5000)
+		gen = pagegenerators.SearchPageGenerator(site=sitecommons, query=query, namespaces=[6], total=1000)
 		c = 0
 		skipped = 0
 		for page in gen:
 			time.sleep(0.1)
 			print("Result", c, "from query", query)
 			c += 1
-			if c >= 5000:
+			if c >= 1000:
 				break #break cada x files para saltar a otra zona de commons aleatoriamente
-			if skipped >= 500: #too many useless results
+			if skipped >= 100: #too many useless results
 				break
 			print('==', page.title(), '==')
 			if page.namespace() != 6:
