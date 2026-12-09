@@ -368,8 +368,8 @@ def main():
 		#queryprefix = '-haswbstatement:P1163 -scan -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -stl jpg '
 		#queryprefix = '%shaswbstatement:%s -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg ' % (random.choice(["-", ""]), random.choice(["P1163", "P12120", "P4082", "P7482", "P4082"]))
 		#queryprefix = '-haswbstatement:P1163 -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg '
-		#queryprefix = '-haswbstatement:P4092 -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg '
-		queryprefix = '-haswbstatement:P4092 haswbstatement:P1259 -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg '
+		queryprefix = '-haswbstatement:P4092 -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg '
+		#queryprefix = '-haswbstatement:P4092 haswbstatement:P1259 -scan -dpla -page -library -bibliotheque -volume -book -pdf -svg -png -ogg -wav -tiff -tif -gif -webp -webm -djvu -djv -mp4 -flac -mp3 -xcf -stl jpg '
 		query1 = '%s "%s"' % (queryprefix, randomdate1)
 		query2 = '%s "%s"' % (queryprefix, randomdate2)
 		query3 = '%s "%s"' % (queryprefix, randomtime1)
