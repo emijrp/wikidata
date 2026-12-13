@@ -400,7 +400,7 @@ def main():
 		c = 0
 		skipped = 0
 		for page in gen:
-			time.sleep(0.1)
+			time.sleep(0.01)
 			print("Result", c, "from query", query)
 			c += 1
 			if c >= 1000:
